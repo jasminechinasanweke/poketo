@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./tailwingcss.js"></script>
+</head>
+
+<body>
+    <h2 class="bg-[#0085ca] text-center text-white p-2 text-sm">❄️ 80% Off with Code WINTER80 ❄️ <a href="#"
+            class="border-b border-white">See Teams</a></h2>
+
+    <div class="w-64 bg-blue-500 shadow-md fixed inset-y-0 left-0">
+        <div class="p-6 border-b">
+            <h1 class="text-2xl font-bold text-white"><a href="./index.html">pocketo</a></h1>
+        </div>
+        <nav class="p-4 space-y-2 text-white">
+            <a class="block p-2 rounded font-medium" href="./Marchant.html">dashbord</a>
+            <a class="block p-2 rounded font-medium" href="./create_product.html">create_product</a>
+            <a class="block p-2 rounded font-medium" href="./Product_view.html">Product_view</a>
+            <a class="block p-2 rounded font-medium" href="./createCategories.html">create Category</a>
+            <a class="block p-2 rounded font-medium" href="./CategoriesView.html">Category View</a>
+        </nav>
+    </div>
+    <div class="flex-1 ml-64 p-6">
+        <header class="flex justify-between item-cernter mb-6">
+            <h2 class="text-2xl font-bold">dashbord overview</h2>
+            <div class="flex item-cernter space-x-4">
+                <input type="text" placeholder="seach...." class="p-2 border rounded w-60">
+                <div class="w-10 h-10 bg-blue-200 rounded-full"></div>
+            </div>
+        </header>
+    </div>
+    <div class="col-span-4 m-2">
+        <form class="w-[50%] mx-auto p-5 shadow-sm">
+            <div class="mb-2">
+                <label for="name">Category name</label>
+                <input type="text" placeholder="Enter food name"
+                    class="border border-gray-200 p-2 rounded-sm outline-none w-full" id="name" />
+            </div>
+            <div class="mb-2">
+                <label for="name">Category Images</label>
+                <input type="text" placeholder="Enter food name"
+                    class="border border-gray-200 p-2 rounded-sm outline-none w-full" id="image" />
+            </div>
+            <button class="bg-blue-500 text-white text-sm py-1 px-2 cursor-pointer" id="create_btn">Create</button>
+        </form>
+    </div>
+</body>
+<script src="./createCategories.js"></script>
+
+</html>
