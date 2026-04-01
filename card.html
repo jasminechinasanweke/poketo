@@ -1,106 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Cart UI</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./tailwingcss.js"></script>
 </head>
 
 <body class="bg-gray-200">
 
-<!-- OPEN BUTTON -->
-<button onclick="openCart()"
-  class="m-10 px-6 py-3 bg-blue-600 text-white rounded-lg">
-  Open Cart
-</button>
+  <!-- OPEN BUTTON -->
+  <button onclick="openCart()" class="m-10 px-6 py-3 bg-blue-600 text-white rounded-lg">
+    Open Cart
+  </button>
 
-<!-- OVERLAY -->
-<div id="overlay"
-  class="fixed inset-0 bg-black/10 hidden z-40"
-  onclick="closeCart()">
-</div>
-
-<!-- CART DRAWER -->
-<div id="cart"
-  class="fixed top-0 right-0 h-full w-[400px] bg-white shadow-xl transform translate-x-full transition duration-300 z-50 flex flex-col">
-
-  <!-- HEADER -->
-  <div class="flex justify-between items-center p-5 border-b">
-    <h2 class="text-xl font-semibold">Your cart is empty</h2>
-    <button onclick="closeCart()" class="text-xl">✕</button>
+  <!-- OVERLAY -->
+  <div id="overlay" class="fixed inset-0 bg-black/10 hidden z-40" onclick="closeCart()">
   </div>
 
-  <!-- CONTENT -->
-  <div class="p-5 flex-1 overflow-y-auto">
+  <!-- CART DRAWER -->
+  <div id="cart"
+    class="fixed top-0 right-0 h-full w-[400px] bg-white shadow-xl transform translate-x-full transition duration-300 z-50 flex flex-col">
 
-    <div class="border rounded-lg p-4">
+    <!-- HEADER -->
+    <div class="flex justify-between items-center p-5 border-b">
+      <h2 class="text-xl font-semibold">Your cart is empty</h2>
+      <button onclick="closeCart()" class="text-xl">✕</button>
+    </div>
 
-      <h3 class="font-semibold text-lg mb-4">
-        You’ll love these products too
-      </h3>
+    <!-- CONTENT -->
+    <div class="p-5 flex-1 overflow-y-auto">
 
-      <!-- PRODUCT 1 -->
-      <div class="flex justify-between items-center pb-4 border-b">
-        <div class="flex gap-3">
-          <img src="https://via.placeholder.com/70"
-            class="w-16 h-16 rounded object-cover">
+      <div class="border rounded-lg p-4">
 
-          <div>
-            <p class="font-medium">Headspace x Poketo Pens</p>
-            <p class="text-sm text-gray-500">Default Title</p>
-            <p class="font-semibold mt-1">$14</p>
+        <h3 class="font-semibold text-lg mb-4">
+          You’ll love these products too
+        </h3>
+
+        <!-- PRODUCT 1 -->
+        <div id="CART">
+          <div class="flex justify-between items-center pb-4 border-b">
+            <div class="flex gap-3">
+              <img src="./images/PK-FeelItAllGelPens-Product-2.webp" class="w-16 h-16 rounded object-cover">
+
+              <div>
+                <p class="font-medium">Headspace x Poketo Pens</p>
+                <p class="text-sm text-gray-500">Default Title</p>
+                <p class="font-semibold mt-1">$15</p>
+                <div class="flex items-center gap-4 mt-5">
+                  <button id="minus" class="border px-3 py-1">-</button>
+                  <span id="qty">1</span>
+                  <button id="plus" class="border px-3 py-1">+</button>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="addItem('Pens',14)"
+              class="border border-blue-500 text-blue-600 px-4 py-1 rounded-md hover:bg-blue-50">
+              Add
+            </button>
+
+          </div>
+           <div class="flex justify-between items-center pb-4 border-b">
+            <div class="flex gap-3">
+              <img src="./images/PK-WallArt-angles-waves-Lifestyle_1.jpg" class="w-16 h-16 rounded object-cover">
+
+              <div>
+                <p class="font-medium">Headspace x tree Pens</p>
+                <p class="text-sm text-gray-500">Default Title</p>
+                <p class="font-semibold mt-1">$14</p>
+                <div class="flex items-center gap-4 mt-5">
+                  <button id="minus" class="border px-3 py-1">-</button>
+                  <span id="qty">1</span>
+                  <button id="plus" class="border px-3 py-1">+</button>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="addItem('Pens',14)"
+              class="border border-blue-500 text-blue-600 px-4 py-1 rounded-md hover:bg-blue-50">
+              Add
+            </button>
+
           </div>
         </div>
 
-        <button onclick="addItem('Pens',14)"
-          class="border border-blue-500 text-blue-600 px-4 py-1 rounded-md hover:bg-blue-50">
-          Add
-        </button>
       </div>
 
-      <!-- PRODUCT 2 -->
-      <div class="flex justify-between items-center pt-4">
-        <div class="flex gap-3">
-          <img src="https://via.placeholder.com/70"
-            class="w-16 h-16 rounded object-cover">
+    </div>
 
-          <div>
-            <p class="font-medium">Headspace x Poketo Sticky Notes</p>
-            <p class="text-sm text-gray-500">Default Title</p>
-            <p class="font-semibold mt-1">$8</p>
-          </div>
-        </div>
+    <!-- FOOTER -->
+    <div class="p-5 border-t">
 
-        <button onclick="addItem('Sticky Notes',8)"
-          class="border border-blue-500 text-blue-600 px-4 py-1 rounded-md hover:bg-blue-50">
-          Add
-        </button>
+      <button
+        class="w-full bg-blue-600 text-white py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition">
+        CONTINUE SHOPPING
+      </button>
+
+      <!-- PAYMENT ICONS -->
+      <div class="flex justify-center gap-6 mt-4 text-gray-500 text-sm">
+        <span>Pay</span>
+        <span>GPay</span>
+        <span>VISA</span>
+        <span>Mastercard</span>
+        <span>Amex</span>
       </div>
 
     </div>
 
   </div>
-
-  <!-- FOOTER -->
-  <div class="p-5 border-t">
-
-    <button
-      class="w-full bg-blue-600 text-white py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition">
-      CONTINUE SHOPPING
-    </button>
-
-    <!-- PAYMENT ICONS -->
-    <div class="flex justify-center gap-6 mt-4 text-gray-500 text-sm">
-      <span>Pay</span>
-      <span>GPay</span>
-      <span>VISA</span>
-      <span>Mastercard</span>
-      <span>Amex</span>
-    </div>
-
-  </div>
-
-</div>
 
 </body>
+<script src="./cart.js"></script>
+
 </html>

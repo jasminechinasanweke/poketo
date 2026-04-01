@@ -15,5 +15,22 @@ function closeCart() {
 
 // Add item (simple demo)
 function addItem(name, price) {
-  alert(name + " added to cart - $" + price);
+  alert(name + " added to cart - $" + price * qty);
 }
+
+
+// QUANTITY BUTTONS
+let qty = 1;
+const qtyDisplay = document.getElementById("qty");
+
+document.getElementById("plus").onclick = () => {
+  qty++;
+  qtyDisplay.textContent = qty;
+};
+
+document.getElementById("minus").onclick = () => {
+  if (qty > 1) {
+    qty--;
+    qtyDisplay.textContent = qty;
+  }
+};

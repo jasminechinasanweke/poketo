@@ -1,4 +1,6 @@
 // IMAGE SWITCH
+const urlParams = new URLSearchParams(window.location.search);
+const productId = urlParams.get("product_id");
 const thumbs = document.querySelectorAll(".thumb");
 const mainImage = document.getElementById("mainImage");
 
@@ -25,6 +27,9 @@ document.getElementById("minus").onclick = () => {
   }
 };
 
+//total
+let total = document.getElementById("total")
+total === Number(qty) 
 
 // ACCORDION
 const accordions = document.querySelectorAll(".accordion");

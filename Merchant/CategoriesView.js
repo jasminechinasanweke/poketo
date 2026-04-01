@@ -13,7 +13,7 @@ function ViewCategory() {
       let content = "";
       data.forEach((category) => {
         content += `
-            <tr class="text-center">
+            <tr class="text-center grid grid-cols-3">
                 <td class="border p-3">${category.name}</td>
                 <img src="${category.image}" alt="" class="border p-3 w-20">
             </tr>

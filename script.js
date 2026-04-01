@@ -38,7 +38,7 @@ function displayProduct() {
    let merchant_data = localStorage.getItem('merchant');
     let merchant = JSON.parse(merchant_data)
     let content = "";
-   fetch(`${BASE_URL}/products?merchant_id=${merchant.id}`)
+   fetch(`${BASE_URL}/products?merchant_id=${merchant.id}${id}`)
    .then((resp)=>{
     return resp.json();
    })

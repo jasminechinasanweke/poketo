@@ -33,35 +33,35 @@ function getFoods() {
             });
             table_product_container.innerHTML = content;
             let my_Product_btns = document.querySelectorAll(".products_btn");
-            my_Product_btns.forEach((btn) => {
-                btn.addEventListener("click", function () {
-                    deleteproduct(btn.id);
+            my_Product_btns.forEach((btn => {
+                btn.addEventListener('click', function () {
+                    deleteproduct(btn.id)
                 })
-                    .catch((err) => {
-                        console.log(err);
-                    });
-            })
-
-            getFoods();
-
-            function deleteproduct(id) {
-                let Product = localStorage.getItem("Product");
-                let product = JSON.parse(Product)
-                let ask = confirm("Are you sure you wish to delete this food?");
-                if (ask == true) {
-                    fetch(`${BASE_URL}/products/${product.id}`, {
-                        method: "DELETE",
-                    })
-                        .then((resp) => {
-                            return resp.json();
-                        })
-                        .then(() => {
-                            alert("Food deleted successfully");
-                        })
-                        .catch((err) => {
-                            console.log(err);
-                        });
-                }
-            }
+            }));
         })
+        .catch((err) => {
+            console.log(err);
+        });
+}
+
+getFoods();
+
+function deleteproduct(id) {
+    let ask = confirm("Are you sure you wish to delete this food?");
+    if (ask == true) {
+        fetch(`${BASE_URL}/products/${id}`, {
+            method: "DELETE",
+        })
+            .then((resp) => {
+                return resp.json();
+            })
+            .then((data) => {
+                console.log(data)
+                 alert("Food deleted successfully");
+            })
+            .catch((err) => {
+                console.log(err);
+            });
     }
+}
+
